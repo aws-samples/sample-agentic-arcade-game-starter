@@ -1,8 +1,21 @@
 # 🎮 Agentic Arcade Game Starter
 
-AI-assisted game development specifications for building browser-based arcade games using [Kiro](https://aws.amazon.com/developer/generative-ai/kiro/) and Phaser 3. This repository provides complete specifications that enable Kiro to generate fully functional games from simple natural language prompts.
+AI-assisted game development specifications for building browser-based arcade games using [Kiro](https://kiro.dev/) and Phaser 3. This repository provides complete specifications that enable Kiro to generate fully functional games from simple natural language prompts.
 
 **Related**: [AI-assisted game production: From static concept to interactive prototype](https://aws.amazon.com/blogs/gametech/ai-assisted-game-production-from-static-concept-to-interactive-prototype/) - Learn about the Agentic Arcade experience at AWS re:Invent 2025.
+
+## About Kiro
+
+[Kiro](https://kiro.dev/) is an agentic IDE that helps you build software through natural conversation with AI. This repository uses Kiro's **steering** feature to guide AI in generating complete game implementations from simple prompts.
+
+### Prerequisites
+
+- [Download and install Kiro](https://kiro.dev/)
+- Kiro is available as both an IDE and CLI tool
+
+### What is Steering?
+
+Steering documents (in `.kiro/steering/`) provide structured specifications that guide Kiro's AI to generate consistent, high-quality code. This template includes a complete vertical shooter game specification that Kiro uses to understand your requirements and generate the full game implementation.
 
 ## 🚀 Currently Available: Vertical Shooter
 
