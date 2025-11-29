@@ -1,11 +1,11 @@
 # Assets Directory
 
-This directory should contain all game assets organized by type.
+This directory contains all game assets organized by type.
 
 ## Directory Structure
 
 ```
-assets/
+public/assets/
 ├── sprites/
 │   ├── player.png
 │   ├── enemy-basic.png
@@ -28,7 +28,7 @@ assets/
 
 ## Asset Specifications
 
-See [Asset Specifications](../docs/asset-specifications.md) for detailed requirements for each asset.
+See [Asset Specifications](../../docs/asset-specifications.md) for detailed requirements for each asset.
 
 ## Creating Assets
 

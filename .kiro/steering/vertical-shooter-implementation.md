@@ -29,15 +29,13 @@ vertical-shooter-game/
 │   ├── VerticalShooterScene.ts     # Game scene with all logic
 │   ├── config.ts                   # Configuration and constants
 │   └── types.ts                    # TypeScript interfaces
-├── assets/
-│   ├── sprites/                    # Game sprites (see asset specs)
-│   └── audio/                      # Sound effects (see asset specs)
 ├── public/
-│   └── (static assets)             # Favicon, robots.txt - NOT index.html
-├── index.html                      # HTML entry point (MUST be at root for Vite)
+│   └── assets/
+│       ├── sprites/                # Game sprites (see asset specs)
+│       └── audio/                  # Sound effects (see asset specs)
+├── index.html                      # HTML entry (at root for Vite)
 ├── package.json                    # Dependencies
 ├── tsconfig.json                   # TypeScript config
-├── vite.config.ts                  # Vite config (optional)
 └── README.md                       # Usage instructions
 ```
 
