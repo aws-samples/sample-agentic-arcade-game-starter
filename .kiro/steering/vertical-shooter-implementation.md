@@ -46,7 +46,10 @@ Follow this sequence for best results:
 ### 1. Project Setup
 - Create package.json with Phaser, TypeScript, Vite dependencies
 - Create tsconfig.json with ES2020 target and strict mode
-- Create public/index.html with game container div
+- Create index.html at the project root (NOT in public/) with game container div
+  - Vite resolves its entry point from the project root; an index.html placed in
+    public/ is served as a static file, so `/` returns 404 and `vite build` fails
+    with "Could not resolve entry module index.html"
 - Create basic README with setup instructions
 
 ### 2. Type Definitions (types.ts)
@@ -144,7 +147,7 @@ Follow this sequence for best results:
   - Stop physics
   - Display game over screen with final stats
   - Call onGameOver callback
-  - Wait for restart input
+  - Wait for SPACE key, then call `this.scene.restart()`
 
 ### 14. UI Updates
 - Update score text every frame
@@ -263,7 +266,7 @@ this.physics.add.overlap(
   this.player,
   this.enemies,
   this.handlePlayerEnemyCollision,
-  null,
+  undefined,
   this
 );
 
@@ -271,7 +274,9 @@ handlePlayerEnemyCollision(player: any, enemy: any) {
   if (!this.isInvincible) {
     this.health--;
     this.isInvincible = true;
-    setTimeout(() => this.isInvincible = false, 500);
+    // Use Phaser's clock, not setTimeout: it respects scene pause and is
+    // cleaned up automatically on scene shutdown.
+    this.time.delayedCall(500, () => { this.isInvincible = false; });
     this.sound.play('hit-player');
   }
   enemy.destroy();
@@ -342,24 +347,36 @@ currentEnemySpeed = Math.min(currentEnemySpeed, 300);
 
 ### Placeholder Assets
 
-If assets are missing, create programmatic placeholders:
+If assets are missing, create programmatic placeholders. Texture generation must
+happen at the **top of `create()`** — `preload()` has not finished loading yet,
+and every sprite created later in `create()` needs its texture to already exist.
 
 ```typescript
-// In create method, before loading
-const graphics = this.add.graphics();
-graphics.fillStyle(0x00AAFF, 1);
-graphics.fillRect(0, 0, 32, 32);
-graphics.generateTexture('player', 32, 32);
-graphics.destroy();
+// Call at the TOP of create(), before creating any sprites
+private ensureTexture(key: string, color: number, w = 32, h = 32) {
+  if (this.textures.exists(key)) return;   // real asset loaded fine
+  const graphics = this.add.graphics();
+  graphics.fillStyle(color, 1);
+  graphics.fillRect(0, 0, w, h);
+  graphics.generateTexture(key, w, h);
+  graphics.destroy();
+}
+
+// In create(), before any this.add.sprite()/group.create() calls
+create() {
+  this.ensureTexture('player', 0x00AAFF);
+  this.ensureTexture('enemy-basic', 0xFF4444);
+  this.ensureTexture('projectile-player', 0xFFFF00, 4, 12);
+  // ...then build the scene
+}
 ```
 
 ### Asset Loading Error Handling
 
 ```typescript
-// In preload method
+// In preload method — log failures; ensureTexture() in create() covers them
 this.load.on('loaderror', (file: any) => {
   console.warn(`Failed to load: ${file.key}`);
-  // Create placeholder
 });
 ```
 

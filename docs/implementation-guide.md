@@ -26,9 +26,11 @@ Create project structure:
 ```
 vertical-shooter-game/
 ├── src/
-├── assets/
 ├── public/
-├── index.html
+│   └── assets/
+│       ├── sprites/
+│       └── audio/
+├── index.html          # Vite entry — must be at the project root
 ├── package.json
 ├── tsconfig.json
 └── README.md
@@ -545,7 +547,7 @@ this.physics.add.overlap(
   groupA,
   groupB,
   callbackFunction,
-  null,
+  undefined,
   this
 );
 ```

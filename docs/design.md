@@ -263,24 +263,30 @@ Provide sensible defaults that create balanced gameplay:
 
 ### Asset Organization
 
+Assets live under `public/` so Vite serves them at `/assets/...` in both dev and
+production. Filenames below are canonical — see
+[Asset Specifications](asset-specifications.md) for per-asset detail.
+
 ```
-assets/
+public/assets/
 ├── sprites/
 │   ├── player.png
-│   ├── enemy-1.png
-│   ├── enemy-2.png
-│   ├── projectile.png
-│   └── powerups/
-│       ├── shield.png
-│       ├── rapid-fire.png
-│       └── spread-shot.png
-├── audio/
-│   ├── shoot.wav
-│   ├── explosion.wav
-│   ├── powerup.wav
-│   └── hit.wav
-└── fonts/
-    └── game-font.ttf
+│   ├── enemy-basic.png
+│   ├── enemy-zigzag.png
+│   ├── enemy-shooter.png
+│   ├── projectile-player.png
+│   ├── projectile-enemy.png
+│   ├── powerup-shield.png
+│   ├── powerup-rapid-fire.png
+│   └── powerup-spread.png
+└── audio/
+    ├── shoot-player.wav
+    ├── shoot-enemy.wav
+    ├── explosion.wav
+    ├── hit-player.wav
+    ├── powerup-collect.wav
+    ├── level-up.wav
+    └── game-over.wav
 ```
 
 ## Powerup System Design

@@ -256,7 +256,7 @@ this.physics.add.overlap(
   player,
   enemies,
   handlePlayerEnemyCollision,
-  null,
+  undefined,
   this
 );
 ```
