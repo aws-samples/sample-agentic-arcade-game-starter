@@ -15,13 +15,17 @@ AI-assisted game development specifications for building browser-based arcade ga
 
 ### What is Steering?
 
-Steering documents (in `.kiro/steering/`) provide structured specifications that guide Kiro's AI to generate consistent, high-quality code. This template includes a complete vertical shooter game specification that Kiro uses to understand your requirements and generate the full game implementation.
+Steering documents (in `.kiro/steering/`) provide structured specifications that guide Kiro's AI to generate consistent, high-quality code. This template includes a complete vertical shooter game specification and optional end-to-end Amazon GameLift Streams deployment steering.
 
 ## 🚀 Currently Available: Vertical Shooter
 
 A complete specification for building a vertical scrolling shooter game using Phaser 3 and TypeScript.
 
 **🎯 More game templates coming soon!**
+
+### Optional Amazon GameLift Streams deployment
+
+The additive [GameLift Streams deployment steering](.kiro/steering/agentic-arcade-gamelift-streams-deployment.md) guides Kiro through secure Windows x64 Electron packaging and end-to-end deployment. It first asks whether to reuse or provision the S3 bucket, application, and stream group, then validates, uploads, deploys, and runs a streamed Windows acceptance test. It preserves the original game implementation steering and performs no packaging or AWS writes until you request and confirm them.
 
 ## 🎮 What This Creates
 
@@ -39,7 +43,7 @@ A browser-based vertical shooter game featuring:
 
 1. **Open this folder as a workspace in Kiro**
    - File → Open Folder → Select `sample-agentic-arcade-game-starter`
-   - This loads the steering document automatically
+   - This loads the steering documents automatically
 
 2. **Or reference it explicitly from another workspace**
    - Use `#sample-agentic-arcade-game-starter` in your prompt
@@ -61,7 +65,7 @@ Once the workspace is open, use prompts like:
 "Make a bullet-hell style vertical shooter with slow-motion powerup and 5 enemy patterns"
 ```
 
-The steering document in `.kiro/steering/` will guide Kiro to generate all the code.
+The steering documents in `.kiro/steering/` will guide Kiro to generate the game and keep the optional deployment path available.
 
 ### Customization Prompts
 
